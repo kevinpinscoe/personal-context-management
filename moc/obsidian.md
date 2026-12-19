@@ -3,9 +3,6 @@ title: "Obsidian"
 aliases:
   - "moc obsidian"
 type: moc
-classification: QA76.75
-classification_label: "Computer software"
-classification_source: lcc
 primary_moc: software
 related_mocs:
   - "Software"

@@ -3,9 +3,6 @@ title: "Motivation"
 aliases:
   - "moc motivation"
 type: moc
-classification: BF501-505
-classification_label: "Motivation"
-classification_source: lcc
 primary_moc: philosophy-and-mind
 related_mocs:
   - "Philosophy and Mind"

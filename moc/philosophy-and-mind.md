@@ -3,9 +3,6 @@ title: "Philosophy and Mind"
 aliases:
   - "moc philosophy and mind"
 type: moc
-classification: B
-classification_label: "Philosophy, Psychology, Religion"
-classification_source: lcc
 primary_moc:
 related_mocs: []
 tags:

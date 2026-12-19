@@ -51,7 +51,7 @@ Obsidian vault. The goal is to define repeatable patterns for:
 Folders are for storage.
 MOCs are for navigation.
 Links are for relationships.
-Classification is for orientation.
+Frontmatter `primary_moc` is for filing.
 
 A note should usually live in one simple place, but it may be linked from many
 topic pages. This avoids forcing every note into a single rigid hierarchy when
@@ -65,7 +65,6 @@ the same note may belong to several subjects.
 ├── ingest-holding/   # Temporary staging for ingest candidates
 ├── ingest-points/    # Ingest pipeline configuration (one file per source)
 ├── journal/          # Dated daily notes (YYYY-MM-DD.md)
-├── lcc/              # Library of Congress Classification outlines
 ├── moc/              # Maps of content
 ├── notes/            # Evergreen notes
 ├── obsidian/         # AI-distilled output mirroring vault categories
@@ -90,15 +89,16 @@ Treat it like the front page of a private wiki.
 
 ### `moc/`
 
-Maps of Content. Navigation hubs that link to notes by topic, project,
-classification, or place.
+Maps of Content. Navigation hubs that link to notes by topic, project, or
+place.
 
 A note can appear in multiple MOCs. MOCs should contain context and links —
 they should not become long mixed-content articles.
 
 ### `notes/`
 
-Evergreen working notes. Use broad LCC-style prefixes in filenames.
+Evergreen working notes, named `<slug>.md` from their title and filed by
+`primary_moc`.
 
 Keep notes in this folder unless there is a strong reason to move them
 elsewhere. Avoid deep topic folders under `notes/`; use MOCs and links instead.
@@ -113,14 +113,6 @@ Source summaries, documentation links, bibliographic notes, and external
 research. Put the source URL or citation in frontmatter when possible. This
 folder is for material that supports knowledge work but is not itself the main
 working note.
-
-### `lcc/`
-
-LCC outline files downloaded from the Library of Congress. Each file
-(`lcco-<class>.md`) covers one class letter or letter group. When classifying a
-new MOC or note, read the relevant file here to identify the correct class code
-and label. This is the authoritative lookup source for all classification
-decisions in this vault.
 
 ### `journal/`
 
@@ -169,8 +161,8 @@ the category structure of PersonalKnowledgeVault.
 ### `uncategorized/`
 
 Temporary holding area for notes that arrived without a clear home. Triage this
-folder regularly — notes here should be promoted, linked, classified, archived,
-or deleted.
+folder regularly — notes here should be promoted, linked, filed under a MOC,
+archived, or deleted.
 
 ## Rules
 
@@ -196,124 +188,35 @@ Key rules:
 - If a request would violate a rule, stop and challenge the request before
   making any change.
 
-## LCC Classification Model
+## Filing Model
 
-This knowledge base uses a Library of Congress Classification (LCC)-inspired
-top-level map.
-
-Why use a classification? Because naming is hard. Instead of inventing my own
-subject system, I wanted to reuse an established classification scheme.
-Classifications help me place notes into broad subject areas, supplement Maps
-of Content, and provide structured metadata for building knowledge-relationship
-graphs. A classification gives me a stable subject scaffold, while MOCs give me
-human-curated navigation. They complement each other.
-
-The authoritative Library of Congress Classification schedules are maintained
-by the Library of Congress:
+There is no classification scheme. Each note is filed by its `primary_moc`
+frontmatter, which names the slug of the most specific MOC it belongs to, and
+its filename is a plain slug of its title.
 
 ```text
-https://www.loc.gov/aba/publications/FreeLCC/freelcc.html
+primary_moc   = the most specific MOC the note belongs to (the filing decision)
+related_mocs  = broader or neighbouring MOCs
+MOC links     = navigation
+Backlinks     = relationships
+tags          = optional, no taxonomy
 ```
 
-This vault does not attempt to become an authoritative cataloging system. It
-uses LCC as a practical classification spine for personal knowledge management.
-
-### LCC Lookup Model
-
-The `lcc/` directory contains the LCC outline files downloaded directly from
-the Library of Congress. Each file covers one class letter or letter group and
-is named using the pattern:
-
-```text
-lcco-<class>.md
-```
-
-Examples:
-
-```text
-lcc/
-├── lcco-a.md    — General Works
-├── lcco-b.md    — Philosophy, Psychology, Religion
-├── lcco-q.md    — Science
-├── lcco-t.md    — Technology
-└── lcco-z.md    — Bibliography, Library Science
-```
-
-When assigning a classification to a new MOC or note, read the relevant
-`lcco-*.md` file(s) to identify the best matching class code and label. Start
-with the class letter most likely to cover the subject, then narrow down from
-there.
-
-### Classification Lookup Workflow
-
-When creating a new note or MOC, use this flow:
-
-```text
-1.  Read the user request.
-2.  Identify the main subject of the proposed note.
-3.  Identify the most likely LCC class letter for the subject.
-4.  Open the corresponding lcco-<class>.md file in lcc/.
-5.  Read the outline to confirm the best class code and label.
-6.  Select one primary classification.
-7.  Select a broad filename prefix from that classification.
-8.  Create the MOC page if it does not already exist.
-9.  Create the note from the correct template.
-10. Add frontmatter with classification, title, MOC links, tags, and status.
-11. Link the note from the relevant MOC pages.
-12. If more than one classification fits, record secondary classifications in
-    frontmatter.
-```
-
-The lookup result should be practical, not overly formal. The goal is to place
-the note where it will be found again.
-
-### Classification Prefix Model
-
-Notes in `notes/` use a broad LCC-style prefix in the filename as a shelf
-marker. This is not a full formal call number — it is a stable, visible subject
-cue.
-
-Pattern:
-
-```text
-class-topic-specific-description.md
-```
-
-Examples:
-
-```text
-qa76-linux-systemd-timers.md
-qa76-linux-selinux-container-labels.md
-tk5105-dns-record-types.md
-tk5105-home-network-vlans.md
-z665-obsidian-moc-model.md
-sb-outdoor-water-sprinklers.md
-```
-
-Use broad prefixes. Avoid full formal call numbers in filenames — they are too
-noisy and too rigid for working notes. Put detailed classification in frontmatter
-instead.
-
-### Classification versus Navigation
-
-The classification prefix does not replace MOCs. A note can have one filename
-prefix but still belong to many topics.
-
-Example: `notes/qa76-linux-selinux-container-labels.md` may belong to all of
-these MOCs:
+A note has one plain filename but may belong to many topics. Example:
+`notes/linux-selinux-container-labels.md` may be linked from all of these MOCs:
 
 ```text
 Linux / Fedora / SELinux / Containers / Docker / Security / Operations / Troubleshooting
 ```
 
-Use this rule:
+### Why there is no LCC prefix
 
-```text
-Filename prefix = broad shelf
-MOC links       = navigation
-Backlinks       = relationships
-Frontmatter     = metadata and classification details
-```
+An earlier version of this repository used Library of Congress Classification
+(LCC) codes as shelf markers: an `lcc/` lookup directory, `classification*`
+frontmatter keys, and filename prefixes such as `qa76-`. That layer has been
+removed. Nothing read the prefix back out of a filename, and MOCs already do
+the job the shelf did. The original rationale is kept as a historical note in
+[`notes/why-use-lcc-classifications.md`](notes/why-use-lcc-classifications.md).
 
 ## MOC Model
 
@@ -327,16 +230,16 @@ home.md
 └── MOC Index
     └── Computing
         └── Linux
-            ├── qa76-linux-systemd-timers.md
-            └── qa76-linux-selinux-container-labels.md
+            ├── linux-systemd-timers.md
+            └── linux-selinux-container-labels.md
 ```
 
 Actual path on disk:
 
 ```text
 notes/
-├── qa76-linux-systemd-timers.md
-└── qa76-linux-selinux-container-labels.md
+├── linux-systemd-timers.md
+└── linux-selinux-container-labels.md
 ```
 
 A good MOC answers:
@@ -357,8 +260,8 @@ MOCs are curated. They do not need to automatically list every note.
 
 `home.md` should link only to top-level MOCs and current work areas. It should
 not become a complete list of every MOC in the vault. Top-level MOC listings in
-`home.md` should use human-friendly display names, not raw classification codes
-or implementation-oriented filenames.
+`home.md` should use human-friendly display names, not implementation-oriented
+filenames.
 
 A top-level MOC is a broad navigation hub that someone could use as a starting
 point when entering the vault cold. It should cover a durable area of knowledge,
@@ -399,9 +302,9 @@ not promote a MOC to `home.md` — link it from the nearest broader MOC instead.
 ### MOC Naming
 
 MOC filenames should be lowercase slugs with no spaces. Put the human-friendly
-name in frontmatter `title` and use aliases when linking from other pages. Do
-not put classification codes in top-level MOC filenames unless the page is
-explicitly a classification shelf.
+name in frontmatter `title` and use aliases when linking from other pages. A
+MOC's own `primary_moc` names its parent MOC's slug; leave it blank for a
+top-level MOC.
 
 ```text
 moc/linux.md
@@ -409,18 +312,9 @@ moc/compute-infrastructure.md
 moc/personal-knowledge-management.md
 ```
 
-Classification-prefixed MOCs are for classification shelf pages only:
-
-```text
-Classification shelf MOC:  moc/qa76-computer-software.md
-Working topic MOC:         moc/linux.md
-```
-
-Both may exist and link to each other.
-
 ## Frontmatter Schema
 
-Detailed classification metadata belongs in frontmatter, not in the filename.
+Metadata belongs in frontmatter, not in the filename.
 
 Example for a note:
 
@@ -429,17 +323,11 @@ title: "Linux systemd timers"
 aliases:
   - "systemd timers"
   - "linux timers"
-classification: QA76
-classification_label: Computer software / operating systems
-classification_source: lcc
-classification_detail: QA76.76
-classification_detail_label: Operating systems
-primary_moc: Linux
+primary_moc: linux
 related_mocs:
-  - Systemd
-  - Operations
-  - Automation
-related_classifications: []
+  - systemd
+  - operations
+  - automation
 tags:
   - linux
   - systemd
@@ -448,23 +336,16 @@ tags:
 status: current
 ```
 
-Example for a note with broader classification:
+Example for a note outside computing:
 
 ```yaml
 title: "Outdoor water sprinklers"
 aliases:
   - "lawn sprinklers"
   - "garden sprinklers"
-classification: SB
-classification_label: Plant culture
-classification_detail: SB450.9-467.8
-classification_detail_label: Gardens and gardening
-primary_moc: SB - Plant culture
+primary_moc: gardening
 related_mocs:
-  - S - Agriculture
-  - TC - Hydraulic engineering
-related_classifications:
-  - TC801-978
+  - home-maintenance
 tags:
   - sprinklers
   - irrigation
@@ -474,8 +355,8 @@ tags:
 status: current
 ```
 
-Use detailed values in frontmatter only when they help retrieval. Do not force
-every note to have a highly specific classification.
+File a note under the most specific MOC that already exists. Create a new MOC
+only when a topic will collect several notes.
 
 ### Note Titling
 
@@ -500,33 +381,27 @@ When creating a new note:
 ```text
 1. Decide whether the request needs a note, a MOC, a runbook, a reference, or
    a journal entry.
-2. If it is a note or MOC, perform LCC classification lookup.
-3. Choose a broad classification prefix.
-4. Create or update the relevant MOC using templates/moc-note-template.md —
+2. If it is a note, pick the most specific MOC it belongs under; that MOC's
+   slug becomes its primary_moc. A MOC's primary_moc is its parent MOC.
+3. Create or update the relevant MOC using templates/moc-note-template.md —
    copy it, rename it, and fill it in.
-5. Create the note using templates/note-template.md — copy it, rename it, and
+4. Create the note using templates/note-template.md — copy it, rename it, and
    fill it in.
-6. Add frontmatter.
-7. Link the note from all relevant MOCs.
-8. Add related links at the bottom of the note.
+5. Add frontmatter.
+6. Link the note from all relevant MOCs.
+7. Add related links at the bottom of the note.
 ```
 
 Preferred note filename:
 
 ```text
-notes/class-topic-specific-description.md
+notes/topic-specific-description.md
 ```
 
 Preferred MOC filename:
 
 ```text
 moc/topic-name.md
-```
-
-Or, for classification shelf pages:
-
-```text
-moc/class-classification-label.md
 ```
 
 ## AI Navigation Rules
@@ -538,14 +413,11 @@ When working with this vault, AI tools should:
 2.  Use MOC pages for context before reading individual notes.
 3.  Treat notes/ as source material, not the primary navigation system.
 4.  Use links and backlinks to understand relationships.
-5.  Treat classification prefixes as broad subject hints, not absolute truth.
-6.  Consult lcc/ for classification lookup when creating new notes or MOCs.
-7.  Prefer lcc/lcc-local-classification-map.md if it exists.
-8.  Use converted LCC schedule Markdown files in lcc/ when the local map is
-    insufficient.
-9.  Treat archive/ as inactive unless historical information is requested.
-10. Prefer notes marked status: current when conflicts exist.
-11. Never assume a note belongs to only one topic.
+5.  Use primary_moc to see where a note is filed; never add a classification
+    key, code, or filename prefix.
+6.  Treat archive/ as inactive unless historical information is requested.
+7.  Prefer notes marked status: current when conflicts exist.
+8.  Never assume a note belongs to only one topic.
 ```
 
 ## How It Works
@@ -604,13 +476,11 @@ See `ingest-points/oksskolten.md` for a worked example of this pattern.
 Keep folders shallow.
 Use MOCs for structure.
 Use links for relationships.
-Use LCC lookup for classification routing.
-Use broad classification prefixes as shelf markers.
-Do not use full formal call numbers in filenames.
+File every note by primary_moc.
+Name notes with plain slugs; no classification prefixes.
 Keep filenames unique and descriptive.
 Do not force every note into only one category.
 Use frontmatter for detailed metadata.
-Use local lcc/ files for AI-assisted classification.
 Treat archive/ as inactive unless historical context is needed.
 Make the structure understandable to both humans and AI.
 ```

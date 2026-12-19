@@ -3,9 +3,6 @@ title: "Goal Setting"
 aliases:
   - "moc goal setting"
 type: moc
-classification: BF501-505
-classification_label: "Motivation"
-classification_source: lcc
 primary_moc: work-management-and-execution
 related_mocs:
   - "Work, Management, and Execution"

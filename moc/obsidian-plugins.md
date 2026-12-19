@@ -3,9 +3,6 @@ title: "Obsidian Plugins"
 aliases:
   - "moc obsidian plugins"
 type: moc
-classification: QA76.75
-classification_label: "Computer software"
-classification_source: lcc
 primary_moc: obsidian
 related_mocs:
   - "Obsidian"
