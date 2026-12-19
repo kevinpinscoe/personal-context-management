@@ -59,7 +59,7 @@ filters: `liked`, `bookmarked`, `unread`, `read`, `feed_id`, `category_id`, `sor
 3. **Enrich** — use the article's full text and URL. Optionally call the MCP
    server (`search`, `summarize`) for richer content.
 4. **Distill** — write an Obsidian note under the matching `../obsidian/` category,
-   following `../rules/` and LCC classification. Record `source: oksskolten` in
+   following `../rules/`, filed by `primary_moc`. Record `source: oksskolten` in
    frontmatter; put the original URL in `sources:`.
 5. **Dedup** — toggle the like off so the item becomes purgeable.
 

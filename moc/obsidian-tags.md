@@ -3,9 +3,6 @@ title: "Obsidian Tags"
 aliases:
   - "moc obsidian tags"
 type: moc
-classification: QA76.75
-classification_label: "Computer software"
-classification_source: lcc
 primary_moc: obsidian
 related_mocs:
   - "Obsidian"

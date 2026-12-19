@@ -3,9 +3,6 @@ title: "Work, Management, and Execution"
 aliases:
   - "moc work, management, and execution"
 type: moc
-classification: HD28-70
-classification_label: "Management. Industrial management"
-classification_source: lcc
 primary_moc:
 related_mocs: []
 tags:

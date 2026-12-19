@@ -3,9 +3,6 @@ title: "Software"
 aliases:
   - "moc software"
 type: moc
-classification: QA76.75
-classification_label: "Computer software"
-classification_source: lcc
 related_mocs: []
 tags:
   - moc

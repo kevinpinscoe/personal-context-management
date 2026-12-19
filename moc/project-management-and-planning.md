@@ -3,9 +3,6 @@ title: "Project Management and Planning"
 aliases:
   - "moc project management and planning"
 type: moc
-classification: HD28-70
-classification_label: "Management. Industrial management"
-classification_source: lcc
 primary_moc: work-management-and-execution
 related_mocs:
   - "Work, Management, and Execution"
